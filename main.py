@@ -113,7 +113,14 @@ def _split(n, out):
     _split(n // d, out)
 
 
+_FACTOR_CACHE = {}
+
+
 def factor(n):
+    cached = _FACTOR_CACHE.get(n)
+    if cached is not None:
+        return list(cached)
+    original = n
     out = []
     # One gcd against the primorial tells us if any small prime divides n;
     # only then walk the list.  Most large primes skip the walk entirely.
@@ -129,6 +136,7 @@ def factor(n):
     if n > 1:
         _split(n, out)
     out.sort()
+    _FACTOR_CACHE[original] = tuple(out)
     return out
 
 
